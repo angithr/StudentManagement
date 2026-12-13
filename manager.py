@@ -1,0 +1,40 @@
+"""CRUD operations for students (in-memory)."""
+from dataclasses import replace
+from student import Student
+
+
+class StudentNotFoundError(Exception):
+    pass
+
+
+class DuplicateStudentError(Exception):
+    pass
+
+
+class StudentManager:
+    def __init__(self):
+        self._students: dict[int, Student] = {}
+
+    def add(self, student: Student) -> None:
+        if student.roll_no in self._students:
+            raise DuplicateStudentError(f"Roll no {student.roll_no} already exists")
+        self._students[student.roll_no] = student
+
+    def get(self, roll_no: int) -> Student:
+        try:
+            return self._students[roll_no]
+        except KeyError:
+            raise StudentNotFoundError(f"Roll no {roll_no} not found") from None
+
+    def remove(self, roll_no: int) -> None:
+        self.get(roll_no)  # raises if missing
+        del self._students[roll_no]
+
+    def update_marks(self, roll_no: int, marks: float) -> None:
+        student = self.get(roll_no)
+        # replace() re-runs validation in Student.__post_init__
+        self._students[roll_no] = replace(student, marks=marks)
+
+    def list_all(self) -> list[Student]:
+        return sorted(self._students.values(), key=lambda s: s.roll_no)
+        
