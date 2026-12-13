@@ -46,3 +46,8 @@ class StudentManager:
         if not self._students:
             return 0.0
         return sum(s.marks for s in self._students.values()) / len(self._students)
+
+    def topper(self) -> Student:
+        if not self._students:
+            raise StudentNotFoundError("No students available")
+        return max(self._students.values(), key=lambda s: s.marks)
