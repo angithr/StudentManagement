@@ -41,3 +41,8 @@ class StudentManager:
     def search_by_name(self, text: str) -> list[Student]:
         text = text.strip().lower()
         return [s for s in self.list_all() if text in s.name.lower()]
+
+    def average_marks(self) -> float:
+        if not self._students:
+            return 0.0
+        return sum(s.marks for s in self._students.values()) / len(self._students)
