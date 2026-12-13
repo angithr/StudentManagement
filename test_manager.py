@@ -35,6 +35,12 @@ class TestStudentManager(unittest.TestCase):
         with self.assertRaises(ValueError):
             Student(-1, "X", "MCA")
 
+    def test_search_by_name(self):
+        self.m.add(Student(2, "Anand", "MCA", 70))
+        names = [s.name for s in self.m.search_by_name("an")]
+        self.assertEqual(names, ["Anu", "Anand"])
+
 
 if __name__ == "__main__":
     unittest.main()
+

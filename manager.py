@@ -38,3 +38,6 @@ class StudentManager:
     def list_all(self) -> list[Student]:
         return sorted(self._students.values(), key=lambda s: s.roll_no)
         
+    def search_by_name(self, text: str) -> list[Student]:
+        text = text.strip().lower()
+        return [s for s in self.list_all() if text in s.name.lower()]
